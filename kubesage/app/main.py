@@ -1,32 +1,20 @@
 from fastapi import FastAPI
-from app.k8s.collector import (
-  get_pods,
-  get_pod_events,
-)
+from app.api.routes import router
 
 app = FastAPI(
-  title="KubeSage",
-  description="AI Kuberneres Troubleshooting Assistant",
-  version="1.0.0",
+    title="KubeSage",
+    description="AI Kubernetes Troubleshooting Assistant",
+    version="1.0.0",
 )
+
 
 @app.get("/")
 def home():
-  return {
-    "message": "Welcome to KubeSage"
-  }
+    return {
+        "message": "Welcome to KubeSage",
+        "docs": "/docs",
+        "diagnose": "/diagnose",
+    }
 
 
-@app.get("/pods")
-def pods(namespace: str = "default"):
-  return get_pods(namespace)
-
-
-@app.get("/events")
-def events(namespace: str = "default"):
-  return get_pod_events(namespace)
-
-
-@app.get("/health")
-def health():
-  return {"status": "healthy"}
+app.include_router(router)
